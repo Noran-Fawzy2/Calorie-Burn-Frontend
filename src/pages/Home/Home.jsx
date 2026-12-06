@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Activity, ArrowRight, Flame } from "lucide-react";
 import { predict } from "../../services/api";
@@ -201,59 +200,64 @@ export default function Home() {
 
       </form>
 
-      {/* Prediction Result */}
-      <section className="mt-6 max-w-5xl mx-auto rounded-3xl border border-green-100 bg-brand-light p-6 sm:p-8">
+     
+{/* Prediction Result */}
+<section className="mt-6 max-w-5xl mx-auto rounded-3xl border border-green-100 bg-brand-light p-6 sm:p-8">
 
-        <div className="flex items-start justify-between gap-3">
-          <h2 className="text-xl font-semibold text-brand-dark">
-            Your Predicted Calories
-          </h2>
+  <div className="flex items-start justify-between gap-3">
+    <h2 className="text-xl font-semibold text-brand-dark">
+      Your Predicted Calories
+    </h2>
 
-          {result === null && (
-            <span className="rounded-md bg-white px-2.5 py-1 text-xs">
-              Example
-            </span>
-          )}
+    {result !== null && (
+      <span className="rounded-md bg-white px-2.5 py-1 text-xs text-green-700">
+        Prediction Complete
+      </span>
+    )}
+  </div>
+
+  {result === null ? (
+    <p className="mt-5 text-sm text-brand-dark">
+      Enter your workout details and click Predict to see your actual calorie estimate.
+    </p>
+  ) : (
+    <>
+      <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-5">
+
+        <img
+          src="/fitness-illustration.png"
+          alt="Fitness illustration"
+          className="w-full sm:w-36 h-28 object-contain"
+        />
+
+        <div className="flex items-end gap-2 text-brand-dark">
+          <Flame size={26} className="mb-2" />
+
+          <span className="text-5xl font-bold">
+            {Number(result).toFixed(1)}
+          </span>
+
+          <span className="mb-1.5 text-lg">
+            kcal
+          </span>
         </div>
-
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-5">
-
-          {/* Small Fitness Image */}
-          <img
-            src="/fitness-illustration.png"
-            alt="Fitness illustration"
-            className="w-full sm:w-36 h-28 object-contain"
-          />
-
-          <div className="flex items-end gap-2 text-brand-dark">
-            <Flame size={26} className="mb-2" />
-
-            <span className="text-5xl font-bold">
-              {result === null
-                ? "245.6"
-                : Number(result).toFixed(1)}
-            </span>
-
-            <span className="mb-1.5 text-lg">
-              kcal
-            </span>
-          </div>
-
-          <p className="text-sm text-brand-dark">
-            Estimated calories burned during your workout.
-          </p>
-
-        </div>
-
-        <hr className="my-5 border-green-200" />
 
         <p className="text-sm text-brand-dark">
-          {result === null
-            ? "Enter your workout details and click Predict to see your estimate."
-            : "This is only an estimate, not a medical measurement."}
+          Estimated calories burned during your workout.
         </p>
 
-      </section>
+      </div>
+
+      <hr className="my-5 border-green-200" />
+
+      <p className="text-sm text-brand-dark">
+        This is only an estimate, not a medical measurement.
+      </p>
+    </>
+  )}
+
+</section>
+
 
     </main>
   );

@@ -2,18 +2,29 @@ export async function predict(data) {
   let res;
 
   try {
-    res = await fetch("http://127.0.0.1:8000/predict", {
+    res = await fetch("/api/Prediction", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(data),
     });
   } catch {
-    throw new Error("Cannot connect to the server. Please try again later.");
+    throw new Error(
+      "Cannot connect to the backend. Please make sure it is running."
+    );
   }
+
+  const responseData = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error("Something went wrong, please try again.");
+    throw new Error(
+      responseData.message ||
+      responseData.title ||
+      responseData.detail ||
+      "Prediction failed. Please try again."
+    );
   }
 
-  return res.json();
+  return responseData;
 }
